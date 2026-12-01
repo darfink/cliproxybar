@@ -40,10 +40,16 @@ jobs:
           [[ "$build_number" =~ ^[1-9][0-9]*$ ]]
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
-      # Runner images can ship a partial SwiftPM artifact cache. SwiftPM then refuses
-      # to download Sparkle because the cached file "already exists".
-      - name: Clear SwiftPM artifact cache
-        run: rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts
+      # GitHub's release CDN sometimes returns a short error body to runners. SwiftPM
+      # then fails to unpack Sparkle with a misleading "already exists" error. Retry.
+      - name: Resolve Swift packages
+        run: |
+          for attempt in 1 2 3 4 5; do
+            swift package resolve && exit 0
+            rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts .build/artifacts
+            sleep $((attempt * 15))
+          done
+          exit 1
       - name: Run tests
         run: |
           python3 -m unittest discover -s scripts/tests -v
