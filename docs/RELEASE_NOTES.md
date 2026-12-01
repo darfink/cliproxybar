@@ -1,8 +1,7 @@
-CLIProxyBar 0.4.10 makes reset alerts easier to read and can open at login:
+CLIProxyBar 0.4.11 shows the Antigravity Gemini quota again:
 
-- Reset notifications now read as one sentence, such as "Weekly limit restored, including Fable."
-- Antigravity reset notifications name the group, such as "Gemini weekly limit restored."
-- Settings → Connection → Startup has an Open at login checkbox. It uses the macOS login item, so it matches System Settings → General → Login Items.
+- Google now sends the Antigravity Gemini quota only to the Antigravity hub client. CLIProxyBar now identifies itself in the same way as the CLIProxyAPI management site.
+- If you hide every quota window that an account reports, its card now says "All quota windows are hidden in Settings". Before, it said "No quota limits returned".
 
 Requires macOS 14 or later and a CLIProxyAPI instance with management access.
 OpenCode Go requires a plugin with native generic quota support.
