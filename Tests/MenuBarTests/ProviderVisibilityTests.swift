@@ -11,6 +11,22 @@ final class ProviderVisibilityTests: XCTestCase {
     }
 
     @MainActor
+    func testHidingEveryReportedWindowExplainsTheEmptyCard() throws {
+        let suite = "ProviderVisibilityTests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preferences = DisplayPreferences(defaults: defaults)
+        var antigravity = account("antigravity")
+        antigravity.recordQuota(ProviderQuota(models: [
+            QuotaMetric(name: "antigravity-claude-gpt-session", percentage: 100, resetTime: ""),
+            QuotaMetric(name: "antigravity-claude-gpt-weekly", percentage: 100, resetTime: "")
+        ], lastUpdated: Date()))
+        preferences.setQuotaWindowVisible(false, for: .antigravityClaudeGPT)
+        let shown = preferences.displayed(antigravity)
+        XCTAssertEqual(shown.quotaReadState, .hidden)
+        XCTAssertEqual(shown.quotaReadState.emptyMessage(refreshing: false), "All quota windows are hidden in Settings")
+        XCTAssertEqual(antigravity.quotaReadState, .current)
+    }
     func testHiddenQuotaWindowsLeaveDisplayedReadingsAndPersist() throws {
         let suite = "ProviderVisibilityTests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!

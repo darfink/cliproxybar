@@ -73,6 +73,7 @@ final class ActiveQuotaTests: XCTestCase {
         let request = try ActiveQuotaParser.googleRequest(for: account, operation: "retrieveUserQuotaSummary", payload: "{}")
         XCTAssertEqual(request.url, "https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary")
         XCTAssertEqual(request.authIndex, "index-2")
+        XCTAssertEqual(request.header?["User-Agent"], "antigravity/hub/2.23.0 darwin/arm64")
     }
     func testMissingAuthIndexFailsRatherThanUsingAnotherAccount() throws {
         let account = try JSONDecoder().decode(ProxyAccount.self, from: Data(#"{"name":"test","provider":"claude"}"#.utf8))

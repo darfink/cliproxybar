@@ -12,12 +12,14 @@ enum ActiveQuotaParser {
 
     // CLIProxyAPI sends Antigravity traffic to the daily host. The production host
     // keeps a separate, unused meter, so read quota where the usage is counted.
-    // Google omits the Gemini quota group for Antigravity clients older than 3.0.
     static let googleQuotaHost = "https://daily-cloudcode-pa.googleapis.com"
+    // The daily host returns the Gemini group only to the Antigravity hub client.
+    // CLIProxyAPI's management site sends this same identity.
+    static let googleUserAgent = "antigravity/hub/2.23.0 darwin/arm64"
     static func googleRequest(for account: ProxyAccount, operation: String, payload: String) throws -> ProxyAPICall {
         guard let index = account.auth_index, !index.isEmpty else { throw LocalClientError.missingAuthIndex }
         return ProxyAPICall(authIndex: index, method: "POST", url: googleQuotaHost + "/v1internal:" + operation,
-            header: ["Authorization": "Bearer $TOKEN$", "Content-Type": "application/json", "User-Agent": "antigravity/3.0.0 Darwin/arm64"], data: payload)
+            header: ["Authorization": "Bearer $TOKEN$", "Content-Type": "application/json", "User-Agent": googleUserAgent], data: payload)
     }
 
     static func request(for account: ProxyAccount) throws -> ProxyAPICall {

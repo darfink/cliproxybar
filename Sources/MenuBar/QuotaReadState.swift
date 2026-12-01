@@ -1,7 +1,7 @@
 import Foundation
 
 enum QuotaReadState: String, Codable, Equatable, Sendable {
-    case pending, unsupported, empty, current, cached, stale, failed
+    case pending, unsupported, empty, current, cached, stale, failed, hidden
 
     var isFailure: Bool { self == .stale || self == .failed }
     var allowsPace: Bool { self == .current }
@@ -19,6 +19,7 @@ enum QuotaReadState: String, Codable, Equatable, Sendable {
         case .pending: refreshing ? "Fetching quota…" : "Quota not fetched yet"
         case .unsupported: "Quota API unavailable"
         case .failed: "Quota refresh failed"
+        case .hidden: "All quota windows are hidden in Settings"
         default: "No quota limits returned"
         }
     }

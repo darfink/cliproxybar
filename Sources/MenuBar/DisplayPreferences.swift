@@ -68,6 +68,8 @@ final class DisplayPreferences {
         quota.models.removeAll { hidden.contains($0.name) }
         var result = account
         result.fetchedQuota = quota
+        // Say why the card is empty instead of implying the provider sent nothing.
+        if quota.models.isEmpty, account.quotaIssue == nil { result.quotaState = .hidden }
         return result
     }
 
