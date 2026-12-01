@@ -136,7 +136,7 @@ final class ProviderIntegrationTests: XCTestCase {
             let call = try JSONDecoder().decode(ProxyAPICall.self, from: request.httpBody!)
             XCTAssertEqual(call.authIndex, "fixture-index")
             XCTAssertEqual(call.header?["Authorization"], "Bearer $TOKEN$")
-            XCTAssertEqual(call.header?["User-Agent"], "antigravity/3.0.0 Darwin/arm64")
+            XCTAssertEqual(call.header?["User-Agent"], "antigravity/hub/2.23.0 darwin/arm64")
             XCTAssertEqual(call.method, "POST")
             let reply: String
             if call.url.hasSuffix("loadCodeAssist") {
