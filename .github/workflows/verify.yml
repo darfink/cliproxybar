@@ -32,6 +32,10 @@ jobs:
           plutil -lint Info.plist
           ruby -c Casks/cliproxybar.rb
           swift --version
+      # Runner images can ship a partial SwiftPM artifact cache. SwiftPM then refuses
+      # to download Sparkle because the cached file "already exists".
+      - name: Clear SwiftPM artifact cache
+        run: rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts
       - name: Test, build, and package
         run: ./scripts/verify.sh
       - name: Upload app

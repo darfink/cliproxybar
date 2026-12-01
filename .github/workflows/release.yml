@@ -40,6 +40,10 @@ jobs:
           [[ "$build_number" =~ ^[1-9][0-9]*$ ]]
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
+      # Runner images can ship a partial SwiftPM artifact cache. SwiftPM then refuses
+      # to download Sparkle because the cached file "already exists".
+      - name: Clear SwiftPM artifact cache
+        run: rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts
       - name: Run tests
         run: |
           python3 -m unittest discover -s scripts/tests -v
