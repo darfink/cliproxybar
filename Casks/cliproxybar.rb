@@ -1,6 +1,6 @@
 cask "cliproxybar" do
-  version "0.4.10"
-  sha256 "104b1d96a7c3a1e927d034c8940d7fd2c2a0c76fbe7fd662da26b8de6dd78ece"
+  version "0.4.11"
+  sha256 "e265ac1c3fe6c02e80b23f35b8c222f770d342f9ac660942042eb7059c24cd07"
 
   url "https://github.com/darfink/cliproxybar/releases/download/v#{version}/CLIProxyBar-#{version}-macOS-universal.zip"
   name "CLIProxyBar"
